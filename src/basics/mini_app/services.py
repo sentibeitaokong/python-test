@@ -1,4 +1,4 @@
-from src.mini_app.exceptions import NotFoundError
+from src.basics.mini_app.exceptions import NotFoundError
 
 users:dict[int,dict[str,str]]={
     1:{'uid':1,'name':'Alice'},

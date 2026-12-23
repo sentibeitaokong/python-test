@@ -1,5 +1,5 @@
-from src.mini_app.services import get_user
-from src.mini_app.exceptions import NotFoundError
+from src.basics.mini_app.services import get_user
+from src.basics.mini_app.exceptions import NotFoundError
 
 def main():
     for i in range(1,9):
