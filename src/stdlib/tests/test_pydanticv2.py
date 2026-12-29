@@ -1,9 +1,27 @@
-from src.stdlib.pydanticv2.models import UserCreate
 import pytest
-def test_user_create() -> None:
-    user = UserCreate(username='alice', email='1120996904@qq.com', password='12312312ssa')
+from pydantic import ValidationError
 
-def test_user_create_invalid() -> None:
-    # match 支持正则表达式，精确校验异常类型与报错文案
-    with pytest.raises(ValueError, match='不能为负数'):
-        user2=UserCreate(username='alice', email='1120996904@qq.com', password='112312')
+from src.stdlib.pydanticv2.models import UserCreate
+
+
+def test_user_create() -> None:
+    user = UserCreate(
+        username="alice",
+        email="alice@example.com",
+        password="secret123",
+    )
+    assert user.username == "alice"
+    assert user.email == "alice@example.com"
+    assert user.password == "secret123"
+
+
+def test_user_create2() -> None:
+    with pytest.raises(ValidationError) as exc_info:
+        UserCreate(
+            username="alice",
+            email="alice@example.com",
+            password="abc",  # 长度不足 8 位且不含数字
+        )
+    # 进一步确认报错确实来自 password 字段
+    errors = exc_info.value.errors()
+    assert errors[0]["loc"] == ("password",)

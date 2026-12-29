@@ -1,11 +1,11 @@
-from datetime import datetime, timedelta, timezone
 import json
-from pathlib import Path
 import tempfile
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 # 1. 生成带 UTC 时区的当前时间 & 7 天后的过期时间
 # 推荐 datetime.now(timezone.utc)，不要用已废弃且不带时区的 datetime.utcnow()
-now = datetime.now(timezone.utc)
+now = datetime.now(UTC)
 expires_at = now + timedelta(days=7)
 
 payload = {

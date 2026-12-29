@@ -11,8 +11,9 @@ dependencies = [
     "httpx>=0.29.0",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
 ]
-
 
 [tool.uv.workspace]
 members = [
@@ -27,3 +28,17 @@ dev = [
 
 [tool.uv]
 package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W: 基础风格(PEP8)  F: 逻辑错误(未用导入/未定义变量)
+# I: 自动整理 import 顺序  B: 常见隐患(如可变默认参数!)  UP: 升级现代 Python 语法
+select = ["E", "W", "F", "I", "B", "UP"]
+ignore = ["E501"]   # 换行交给 ruff format 管，避免中文长注释误报
+
